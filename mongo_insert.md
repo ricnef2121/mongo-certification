@@ -35,7 +35,7 @@ main()
 # Insert Many Documents
 To insert more than one document, append the insertMany() method to the collection object, and then pass an array of documents to the insertMany() method. The insertMany() method returns a promise. We await the promise to get the result of the operation, which we then use to log the number of documents that are inserted to the console. In this example, the accounts to be inserted are stored in an array variable called sampleAccounts. This variable is defined just above the main() function.
 
-´´´javascript
+```javascript
 const dbname = "bank"
 const collection_name = "accounts"
  
@@ -70,4 +70,4 @@ const main = async () => {
 }
 
 main()
-´´´
+```
