@@ -1,5 +1,5 @@
 const connectToMongoDB = require('./config/database.js');
-
+const { ObjectId } = require('mongodb');
 
 const dbname = "bank"
 const collection_name = "accounts"
@@ -20,9 +20,13 @@ const main = async () => {
         const accountsCollection = client.db(dbname).collection(collection_name);
         // let result = await accountsCollection.insertOne(sampleAccount)
 
-        const docs = accountsCollection.find({},{_id:0});
-        //console.log(`Inserted document: ${result.insertedId}`)
-        console.log(`documents: ${JSON.stringify(await docs.toArray(), null, 2)}`)
+        // const docs = accountsCollection.find({balance: {$gt: 1000000}}) 
+        // console.log(`documents: ${JSON.stringify(await docs.toArray(), null, 2)}`)
+
+        const docToFind = { _id: new ObjectId("6b08b02c88ebc1ee303c5f41") }; // Replace with the actual ObjectId you want to find
+        const docs = await accountsCollection.findOne(docToFind); // Use findOne to retrieve a single document
+        console.log(`Found document: ${JSON.stringify(docs, null, 2)}`)
+
     } catch (err) {
         console.error(`Error inserting document: ${err}`)
     } finally {
