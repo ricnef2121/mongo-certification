@@ -36,10 +36,20 @@ async function updateAccounts(client) {
         docsToUpdate, update
     );
 }
+
+async function deleteAccountById(client, query) {
+    const collection = client
+        .db(dbname)
+        .collection(collectionName);    
+     return await collection.deleteOne(
+        query
+    );
+}
  
 
 module.exports = {
     findAccountById, 
     updateAccountById,
-    updateAccounts
+    updateAccounts,
+    deleteAccountById
 };
