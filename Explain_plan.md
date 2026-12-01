@@ -1,4 +1,5 @@
 # Using an Explain Plan
+https://www.mongodb.com/es/docs/manual/core/indexes/index-types/
 
 
 Below is the code used to run the explain() method with mongosh to return an explain plan. An explain plan is a report that gives us information about possible plans for executing a query, including the winning plan that MongoDB selects.

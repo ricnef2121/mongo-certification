@@ -1,3 +1,6 @@
+https://www.mongodb.com/es/docs/manual/core/indexes/index-types/
+
+
 So we’ve identified queries that support key workloads and examined those queries for common patterns and similarities.
 
 The next step in designing a good indexing strategy is determining how to structure compound indexes so that they optimally support those queries.

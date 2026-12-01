@@ -1,4 +1,8 @@
 # Create Indexes
+
+https://www.mongodb.com/es/docs/manual/core/indexes/index-types/
+
+
 Below is the code used to create multiple indexes with different properties. The createIndexes database command can also be used to create a single index.
 
 
