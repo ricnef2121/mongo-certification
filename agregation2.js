@@ -1,16 +1,17 @@
 const connectToMongoDB = require('./config/database.js');
 
-const { ObjectId } = require('mongodb');
-
 const pipeline = [
-    { $match: { balance: { $gt: 1000 } } },
+    { $match: { account_type: "checking", balance: { $gte: 1500 } } },
+    { $sort: { balance: -1 } },
     {
-        $group:
-        {
-            _id: "$account_type",
-            total_balance: { $sum: "$balance" },
-
-            avg_balance: { $avg: "$balance" },
+        $project: {
+            _id: 0,
+            account_id: 1,
+            account_type: 1,
+            balance: 1,
+            gbp_balance: {
+                $divide: ["$balance", 1.3]
+            }
         }
     }
 ]
@@ -20,11 +21,11 @@ const main = async () => {
     try {
         client = await connectToMongoDB();
         const accounts = client.db("bank").collection("accounts")
-        let result = await accounts.aggregate(pipeline) 
+        let result = await accounts.aggregate(pipeline)
         // console.log(`Found document: ${JSON.stringify(result, null, 2)}`)
         for await (const doc of result) {
             console.log(`Found document: ${JSON.stringify(doc, null, 2)}`)
-        }   
+        }
 
     } catch (err) {
         console.error(`Transaction aborted: ${err}`)
