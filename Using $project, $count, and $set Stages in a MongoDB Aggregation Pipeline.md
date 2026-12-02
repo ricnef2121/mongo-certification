@@ -1,4 +1,6 @@
 # Using $project, $count, and $set Stages in a MongoDB Aggregation Pipeline
+https://www.mongodb.com/es/docs/manual/aggregation/
+
 Review the following sections, which show the code for the $project, $set, and $count aggregation stages.
 
 $project
